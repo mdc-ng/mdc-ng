@@ -15,4 +15,4 @@ jobs:
         with:
           days-before-stale: 60
           days-before-close: 7
-          exempt-issue-labels: 'pinned,enhancement,bug'
+          exempt-issue-labels: 'pinned,enhancement,bug,scraper,provider fix'
