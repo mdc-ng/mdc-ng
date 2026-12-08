@@ -103,9 +103,3 @@ services:
       - 9208:9208
     restart: unless-stopped
 ```
-
-## 支持一下
-
-你可以送我一杯咖啡，以表示对这个项目的支持😉
-
-<img src="https://user-images.githubusercontent.com/124132602/222636597-f8d48940-a528-41e8-9362-8d15f7517bf6.png" width="300" />
