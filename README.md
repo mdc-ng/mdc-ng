@@ -107,7 +107,7 @@ services:
 <a id="donate"></a>
 ## 支持项目
 
-如果 MDC-NG 帮你省了不少整理媒体库的时间，欢迎随缘请杯咖啡，支持项目的日常维护与持续更新。
+如果 MDC-NG 帮你省了不少整理媒体库的时间，欢迎随缘支持。打赏将用于覆盖项目高频迭代的 AI 开发与答疑算力、测试服务器等开销，也是持续演进的动力。
 
 - **EVM（USDT / USDC / ETH · 支持 Arbitrum / Base / Optimism / Polygon / BEP20）**
   ```text
@@ -118,4 +118,5 @@ services:
   TAKu1aGviwGWiR9twAXpD4p7gKkBePKhAx
   ```
 
-> 转账前请核对网络与地址；官方打赏地址仅以本仓库 README 为准。
+> 转账前请核对网络与地址；官方打赏地址仅以本仓库 README 为准。  
+> 后续计划面向支持者开放抢先体验与交流群，届时凭链上转账记录核验，可留意保存交易哈希（TxHash）。
