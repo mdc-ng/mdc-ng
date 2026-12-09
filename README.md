@@ -103,3 +103,19 @@ services:
       - 9208:9208
     restart: unless-stopped
 ```
+
+<a id="donate"></a>
+## 支持项目
+
+如果 MDC-NG 帮你省了不少整理媒体库的时间，欢迎随缘请杯咖啡，支持项目的日常维护与持续更新。
+
+- **EVM（USDT / USDC / ETH · 支持 Arbitrum / Base / Optimism / Polygon / BEP20）**
+  ```text
+  0xb257d10a6f3f12bcaea1536de54b62774ecf2a40
+  ```
+- **TRON（USDT · TRC20）**
+  ```text
+  TAKu1aGviwGWiR9twAXpD4p7gKkBePKhAx
+  ```
+
+> 转账前请核对网络与地址；官方打赏地址仅以本仓库 README 为准。
