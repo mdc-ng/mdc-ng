@@ -120,3 +120,7 @@ services:
 
 > 转账前请核对网络与地址；官方打赏地址仅以本仓库 README 为准。  
 > 后续计划面向支持者开放抢先体验与交流群，届时凭链上转账记录核验，可留意保存交易哈希（TxHash）。
+
+你也可以在这里送我一杯咖啡😉。
+
+<img src="https://user-images.githubusercontent.com/124132602/222636597-f8d48940-a528-41e8-9362-8d15f7517bf6.png" width="300" />
