@@ -121,3 +121,12 @@ services:
 > 转账前请核对网络与地址；官方打赏地址仅以本仓库 README 为准。  
 > 后续计划面向支持者开放抢先体验与交流群，届时凭链上转账记录核验，可留意保存交易哈希（TxHash）。
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=mdc-ng%2Fmdc-ng&type=date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mdc-ng/mdc-ng&type=date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=mdc-ng/mdc-ng&type=date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=mdc-ng/mdc-ng&type=date" />
+  </picture>
+</a>
