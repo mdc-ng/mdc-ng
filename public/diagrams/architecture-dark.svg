@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
+<title id="title">MDC-NG 单容器架构与 NAS 存储</title>
+<desc id="desc">仅映射 WebUI 的 9208 端口。Rust 引擎连接本地配置卷、媒体挂载与本地元数据目录，可与 Emby 双向同步。</desc>
+<rect x="0.5" y="0.5" width="1119" height="419" rx="14" fill="#09090b" stroke="#27272a"/>
+<path transform="translate(25 16) scale(1)" d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="35" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">单容器部署</text>
+<text x="165" y="34" fill="#a1a1aa" font-size="16" font-weight="550" text-anchor="start">mdcng/mdc</text>
+<text x="501" y="34" fill="#a1a1aa" font-size="14" font-weight="500" text-anchor="end">linux/amd64  ·  linux/arm64</text>
+<path transform="translate(609 16) scale(1)" d="M3 3h18v8H3zM3 14h18v7H3zM7 7h.1M7 17.5h.1M13 7h4m-4 10.5h4" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="644" y="35" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">NAS 存储与媒体服务</text>
+<g id="web">
+<rect x="24.5" y="54.5" width="477" height="85" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="45" y="74" width="46" height="46" rx="12" fill="#38bdf8" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(54.5 83.5) scale(1.125)" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 9h20M6 6.5h.1m3.1 0h.1M6 13h4v3H6zM14 13h4m-4 3h3" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="89" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">WebUI</text>
+<text x="480" y="88" fill="#38bdf8" font-size="15" font-weight="550" text-anchor="end">Next.js   ·   :9208</text>
+<text x="110" y="116" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">明暗双主题 · 登录鉴权 · 图片模糊保护 · 移动端适配</text>
+</g>
+<g id="rust">
+<rect x="24.5" y="182.5" width="477" height="85" rx="12" fill="#211b14" stroke="#664620"/>
+<rect x="45" y="202" width="46" height="46" rx="12" fill="#ffa31a" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(54.5 211.5) scale(1.125)" d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="217" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">核心引擎</text>
+<text x="480" y="216" fill="#ffa31a" font-size="15" font-weight="550" text-anchor="end">Rust 并发后端</text>
+<text x="110" y="244" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">目录监听 · 刮削调度 · 洗版与字幕索引 · 跨挂载校验</text>
+</g>
+<g id="config">
+<rect x="24.5" y="310.5" width="477" height="85" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="45" y="330" width="46" height="46" rx="12" fill="#a78bfa" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(54.5 339.5) scale(1.125)" d="M20 6c0 2-3.6 3.5-8 3.5S4 8 4 6s3.6-3.5 8-3.5S20 4 20 6ZM4 6v12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V6M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="345" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">本地数据卷</text>
+<text x="480" y="344" fill="#a78bfa" font-size="15" font-weight="550" text-anchor="end">/config</text>
+<text x="110" y="372" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">SQLite WAL · 演员头像库 · 映射表 · 自动压缩备份</text>
+</g>
+<path d="M68 145v32" fill="none" stroke="#ffa31a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 149L68 145 64 149" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 173L68 177 72 173" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="166" fill="#a1a1aa" font-size="13.5" font-weight="450" text-anchor="start">内部接口转发，仅映射 WebUI 端口</text>
+<path d="M68 273v32" fill="none" stroke="#ffa31a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 277L68 273 64 277" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 301L68 305 72 301" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="294" fill="#a1a1aa" font-size="13.5" font-weight="450" text-anchor="start">本地持久化</text>
+<g id="media">
+<rect x="608.5" y="54.5" width="487" height="97" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="629" y="82" width="42" height="42" rx="11" fill="#38bdf8" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(637.5 90.5) scale(1.0417)" d="M7 18H6a5 5 0 1 1 .4-10 6.8 6.8 0 0 1 13 2.1A4.1 4.1 0 0 1 18 18h-1M12 21V11m-4 4 4-4 4 4" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="689" y="85" fill="#fafafa" font-size="17" font-weight="600" text-anchor="start">下载盘 / 网盘挂载</text>
+<text x="1074" y="85" fill="#38bdf8" font-size="14" font-weight="550" text-anchor="end">网盘建议加 :rslave</text>
+<text x="689" y="109" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">存放原片或本地 .strm 索引，整理索引时不拉流</text>
+<text x="689" y="131" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">断连后复查目标，跨挂载移动先复制并核对大小再删源文件</text>
+</g>
+<g id="local">
+<rect x="608.5" y="164.5" width="487" height="69" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="629" y="178" width="42" height="42" rx="11" fill="#38bdf8" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(637.5 186.5) scale(1.0417)" d="M2 14l3-9a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 5l3 9M4 13h16a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2ZM6 16.8h.2M10 16.8h.2M15 16.8h3" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="689" y="193" fill="#fafafa" font-size="17" font-weight="600" text-anchor="start">本地高速盘</text>
+<text x="1074" y="193" fill="#38bdf8" font-size="14" font-weight="550" text-anchor="end">独立元数据目录</text>
+<text x="689" y="217" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">.nfo、海报、剧照与外挂字幕存本地，减少网盘写入</text>
+</g>
+<g id="trash">
+<rect x="608.5" y="246.5" width="487" height="69" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="629" y="260" width="42" height="42" rx="11" fill="#34d399" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(637.5 268.5) scale(1.0417)" d="M3 10a9 9 0 1 1 .7 7M3 4v6h6M12 7.5V13l3.5 2" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="689" y="275" fill="#fafafa" font-size="17" font-weight="600" text-anchor="start">同盘回收站</text>
+<text x="1074" y="275" fill="#34d399" font-size="14" font-weight="550" text-anchor="end">原路径或共存还原</text>
+<text x="689" y="299" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">暂存洗版换下的旧版和已删文件，过期前可一键还原</text>
+</g>
+<g id="emby">
+<rect x="608.5" y="328.5" width="487" height="69" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="629" y="342" width="42" height="42" rx="11" fill="#38bdf8" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(637.5 350.5) scale(1.0417)" d="M12 2 22 12 12 22 2 12Z M10.5 9l4.5 3-4.5 3z" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="689" y="357" fill="#fafafa" font-size="17" font-weight="600" text-anchor="start">Emby Server</text>
+<text x="1074" y="357" fill="#38bdf8" font-size="14" font-weight="550" text-anchor="end">HTTP API</text>
+<text x="689" y="381" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">双向同步演员资料与头像，Webhook 触发增量补齐</text>
+</g>
+<g id="mounts">
+<path d="M502 199H602M602 103H572Q560 103 560 115V269Q560 281 572 281H602" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 98L602 103 597 108" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 194L602 199 597 204" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 276L602 281 597 286" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="560" cy="199" r="3" fill="#ffa31a" stroke="none" stroke-width="1"/>
+<circle cx="502" cy="199" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<path d="M507 245H521Q533 245 533 257V351Q533 363 545 363H602" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M597 358L602 363 597 368" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 250L507 245 512 240" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

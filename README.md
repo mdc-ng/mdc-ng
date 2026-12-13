@@ -1,108 +1,89 @@
-# MDC-N(ext)G(eneration)
+<div align="center">
+  <img src="public/icon.svg" alt="MDC-NG" width="72" height="72" />
+  <h1>MDC-NG</h1>
+  <p>面向 NAS 与网盘媒体库的自托管影片元数据整理工具</p>
+  <p>
+    <a href="https://github.com/mdc-ng/mdc-ng/releases"><img src="https://img.shields.io/github/v/release/mdc-ng/mdc-ng?label=release" alt="GitHub release" /></a>
+    <a href="https://hub.docker.com/r/mdcng/mdc/tags"><img src="https://img.shields.io/docker/pulls/mdcng/mdc?color=orange" alt="Docker Pulls" /></a>
+    <img src="https://img.shields.io/badge/platform-amd64%20%7C%20arm64-555" alt="Platform" />
+    <a href="https://t.me/mdc_ng"><img src="https://img.shields.io/badge/Telegram-%40mdc__ng-26A5E4?logo=telegram&logoColor=white" alt="Telegram Channel" /></a>
+  </p>
+</div>
 
-Yet another Movie Data Capture tool
+## 工作流概览
 
-[![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/mdc-ng/mdc-ng?label=mdc-ng)](https://github.com/mdc-ng/mdc-ng/releases)
-[![Docker Pulls](https://img.shields.io/docker/pulls/mdcng/mdc?color=orange)](https://hub.docker.com/r/mdcng/mdc/tags)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/diagrams/workflow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="public/diagrams/workflow-light.svg" />
+  <img alt="MDC-NG 工作流概览" src="public/diagrams/workflow-light.svg" />
+</picture>
 
-Telegram发布频道：https://t.me/mdc_ng
+## 核心功能
 
-## Features
+### 多源刮削与灵活整理
+- 内置 20+ 刮削源，支持优先级排序、代理、冷却策略与多源编号交叉校验
+- 提供硬链接、移动、复制、软链接、原地整理 5 种文件整理模式
+- 支持独立本地元数据目录与 `.strm` 直接整理，减少网盘小文件写入且不触发远端拉流
+- 目录监控支持本地实时监听与网盘兼容轮询，单目录可独立覆写配置，网盘延迟挂载就绪后自动接管
 
-- [x] **智能刮削**：支持30+刮削源，AI人脸识别裁剪，日亚高清海报下载
-- [x] **多种整理模式**：硬链接、复制、移动、软链接、原地整理，适配各种场景
-- [x] **目录监控**：自动检测新文件并刮削，支持性能和兼容两种模式
-- [x] **演员管理**：联动Emby自动刮削演员信息和图片，内置演员数据库
-- [x] **手动整理**：可视化文件管理，支持文件扫描、批量操作和任务管理
-- [x] **图片增强**：4K/8K、影片类型水印标签，自定义位置和样式
-- [x] **智能翻译**：支持OpenAI/Google等多引擎翻译，内置中文标题数据库
-- [x] **现代界面**：Web管理界面，支持登录认证、主题切换、NSFW模式
+### 智能洗版与存量治理
+- 按画质、版本与字幕维度配置优先级规则，同时适用于新片入库洗版与存量库扫描去重
+- 高画质新版入库时可自动继承旧版外挂字幕，正式执行前支持「模拟试算」与「仅试运行」
+- 支持「保留原数据重整理（不联网）」，调整目录或命名规则后沿用本地 NFO、标签与封面重排老库
+- 删除记录前提供实盘预检，默认仅删数据库记录并提示硬链接保种风险，`.strm` 仅清理本地文件
+- 洗版淘汰旧版与删除回收文件统一进入同盘回收站，过期前支持原路径或共存一键还原
 
-## 技术栈
+### 字幕源与演员中心
+- 统一管理多本地字幕目录索引、自定义 GitHub 字幕仓库与可选云端字幕源
+- 支持筛出无字幕记录批量就地补全外挂字幕、更新 NFO 标签并按需重绘中文字幕水印
+- 独立演员中心聚合 TMDB、Wikidata 等多源资料，支持头像锁定、内置/自定义双层别名映射与重名合并
+- 支持与 Emby 双向同步演员资料与头像，并可通过 Webhook 在新片入库后增量补齐
 
-**后端**：Rust - 高性能、内存安全的系统级语言，零成本抽象实现极轻量内存资源占用
+### 图像处理、翻译与 WebUI
+- 内置多引擎 AI 翻译（支持原地重译）、高清海报检索、AI 人脸识别裁剪及分辨率与中文字幕水印
+- 内置可视化文件管理与手动任务批量整理，支持「增量重跑」跳过已完成项并重跑失败项
+- 响应式 Web 管理界面，支持登录鉴权、明暗双主题与图片模糊保护模式
 
-**前端**：Next.js - 现代化React框架，优秀的用户体验
+## 架构与部署
 
-**数据库**：SQLite - 轻量级嵌入式数据库，零配置，易维护
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/diagrams/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="public/diagrams/architecture-light.svg" />
+  <img alt="MDC-NG 单容器架构与存储拓扑" src="public/diagrams/architecture-light.svg" />
+</picture>
 
-**技术优势**：
-- 🚀 **高性能**：Rust原生性能，多线程并发处理，刮削速度快
-- 🛡️ **稳定可靠**：内存安全，无垃圾回收停顿，长时间稳定运行
-- 🎨 **现代界面**：Next.js响应式设计，支持移动端，交互流畅
-- 📦 **部署简单**：编译后单文件部署，Docker一键启动，无复杂依赖
-- 🪶 **轻量化**：镜像<300MB，内存占用<300MB，版本更新仅需~60MB
+单容器集成 Rust 并发后端、Next.js WebUI 与 SQLite（WAL 模式），提供 `linux/amd64` 与 `linux/arm64` 双架构镜像；升级触发数据库结构迁移前自动留存压缩备份。镜像标签见 [Docker Hub](https://hub.docker.com/r/mdcng/mdc/tags)。
 
-## 功能介绍
-
-### 🎬 视频刮削整理
-
-支持5种整理模式，适配不同存储场景：
-- **硬链接模式**：节省空间，推荐本地使用
-- **复制/移动模式**：适合跨盘或网盘场景  
-- **软链接模式**：创建链接到目标目录
-- **原地整理模式**：在原目录生成元数据
-
-**刮削流程**：自动识别番号 → 多源抓取元数据 → 下载处理图片 → 整理文件 → 生成NFO
-
-**字幕支持**：自动整理视频自带字幕文件，支持本地字幕库匹配
-
-### 📁 目录监控
-
-- **性能模式**：实时监听文件变更，适合本地存储
-- **兼容模式**：定时检查更新，兼容网盘挂载
-
-支持配置覆盖、文件过滤、自动清理等增强功能
-
-### 👥 演员刮削  
-
-- 联动Emby服务端，自动刮削演员信息和图片
-- 数据源：维基百科、minnano-av、graphis、gfriends
-- 支持后台新入库演员自动刮削和批量管理
-
-### 🖼️ 图片处理
-
-- **AI裁剪**：人脸识别智能定位裁剪海报
-- **日亚高清**：从Amazon日本搜索下载高清海报  
-- **水印功能**：4K/8K、影片类型标签，多样式可选
-- **独立工具**：专门的海报裁剪工具
-
-### 📊 任务管理与记录
-
-- **任务持久化**：完整的手动任务和监控刮削记录，支持状态追踪，便于维护和分析刮削成果
-- **维护操作**：支持批量重试、停止、删除等任务管理功能；支持指定番号或网页进行刮削
-- **详情页面**：美观的刮削详情页，包含画廊展示、完整元数据分析和实时日志推送；支持多来源数据手动精选修正
-- **日志分析**：详细的刮削日志和错误信息，便于问题排查
-
-### 🌐 数据源支持
-
-覆盖各类视频类型的30+刮削源，支持优先级配置、防反爬、自动重试
-
-## 部署
-
-镜像版本可以去本项目[dockerhub页面](https://hub.docker.com/r/mdcng/mdc)查看
-
-### docker-compose
+保存为 `docker-compose.yml`（部署前请将 `/path/to/*` 替换为宿主机真实绝对路径）：
 
 ```yaml
----
-version: "2.1"
 services:
   mdc:
-    image: mdcng/mdc:latest
+    image: mdcng/mdc:latest # 生产环境也可固定具体版本，例如 mdcng/mdc:v1.43.3
     container_name: mdc
-    environment:
-      - PGID=1000 # 可选，设置组ID
-      - PUID=1000 # 可选，设置用户ID
-      - MDC_USERNAME=admin # 用户名密码可选，配置后开启登录鉴权模块
-      - MDC_PASSWORD=admin 
-    volumes:
-      - /path/to/data:/config # 配置目录，必须
-      - /path/to/media:/media # 媒体库，可映射多个
-    ports:
-      - 9208:9208
     restart: unless-stopped
+    ports:
+      - "9208:9208"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=0022
+      - TZ=Asia/Shanghai
+      # 如需开启 WebUI 登录验证，取消下方两行注释并同时设置
+      # - MDC_USERNAME=admin
+      # - MDC_PASSWORD=your_strong_password
+    volumes:
+      - /path/to/config:/config # 配置与数据库目录，建议置于本地磁盘
+      - /path/to/media:/media # 源目录与目标目录挂在同一顶层卷下可启用硬链接
+      # 挂载 CloudDrive2 / rclone 等 FUSE 网盘目录时建议附加 :rslave
+      # - /path/to/cloud:/cloud:rslave
 ```
+
+启动后访问 `http://<宿主机IP>:9208`；如需反向代理，请使用独立域名或子域名代理至根路径 `/`。
+
+## 反馈与更新
+
+[Telegram 发布频道](https://t.me/mdc_ng) · [版本记录](https://github.com/mdc-ng/mdc-ng/releases) · [问题反馈](https://github.com/mdc-ng/mdc-ng/issues)
 
 <a id="donate"></a>
 ## 支持项目

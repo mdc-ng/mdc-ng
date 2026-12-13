@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
+<title id="title">MDC-NG 媒体库整理流程</title>
+<desc id="desc">监控与手动任务进入 Rust 并发处理，老库可绕过在线刮削直接重排。支持洗版、补字幕、演员管理和同盘还原。</desc>
+<rect x="0.5" y="0.5" width="1119" height="469" rx="14" fill="#09090b" stroke="#27272a"/>
+<text x="24" y="34" fill="#ffa31a" font-size="15" font-weight="650" text-anchor="start">01</text>
+<path d="M55.5 20v16" fill="none" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="35" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">整理入口</text>
+<text x="300" y="34" fill="#ffa31a" font-size="15" font-weight="650" text-anchor="start">02</text>
+<path d="M331.5 20v16" fill="none" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="346" y="35" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">Rust 并发处理</text>
+<text x="860" y="34" fill="#ffa31a" font-size="15" font-weight="650" text-anchor="start">03</text>
+<path d="M891.5 20v16" fill="none" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="906" y="35" fill="#fafafa" font-size="18" font-weight="600" text-anchor="start">输出与媒体库</text>
+<g id="sources">
+<rect x="24.5" y="52.5" width="235" height="285" rx="12" fill="#18181b" stroke="#27272a"/>
+<path transform="translate(45 67) scale(0.875)" d="M2 18V6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v2M2 10h10M10 20H4a2 2 0 0 1-2-2 M12 16h2l1.8-4 2.6 8 1.8-4H23" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="84" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">目录监控</text>
+<text x="45" y="108" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">本地实时监听，网盘定期轮询</text>
+<text x="45" y="129" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">挂载就绪后自动接管</text>
+<path d="M45 147.5h194" fill="none" stroke="#27272a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(45 162) scale(0.875)" d="M6 4H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM11 6h10M3 13l1.7 1.8L8 11M11 13h10M3 20l1.7 1.8L8 18M11 20h10" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="179" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">手动任务</text>
+<text x="45" y="203" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">从文件管理分批建单</text>
+<text x="45" y="224" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">增量重跑跳过已完成项</text>
+<path d="M45 242.5h194" fill="none" stroke="#27272a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(45 257) scale(0.875)" d="M3 3.5h18v5H3zM5 8.5V20h7M10 12h4M15 18a3.5 3.5 0 1 1 1 3M15 15v3h3" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="274" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">老库离线重排</text>
+<text x="45" y="298" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">沿用原有 NFO、标签与封面</text>
+<text x="45" y="319" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">按新规则调整目录和文件名</text>
+</g>
+<g id="output">
+<rect x="860.5" y="52.5" width="235" height="285" rx="12" fill="#18181b" stroke="#27272a"/>
+<path transform="translate(881 67) scale(0.875)" d="M4 8v5a4 4 0 0 0 4 4h13m-4-4 4 4-4 4M4 11a4 4 0 0 1 4-4h13M17 3l4 4-4 4" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="911" y="84" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">灵活整理方式</text>
+<text x="881" y="108" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">硬链接、软链接、移动、复制</text>
+<text x="881" y="129" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">或在原目录就地整理</text>
+<path d="M881 147.5h194" fill="none" stroke="#27272a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(881 162) scale(0.875)" d="M2 14l3-9a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 5l3 9M4 13h16a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2ZM6 16.8h.2M10 16.8h.2M15 16.8h3" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="911" y="179" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">独立本地元数据</text>
+<text x="881" y="203" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">NFO、图片与字幕存本地</text>
+<text x="881" y="224" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">原片留网盘 · .strm 不拉流</text>
+<path d="M881 242.5h194" fill="none" stroke="#27272a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(881 257) scale(0.875)" d="M12 2 22 12 12 22 2 12Z M10.5 9l4.5 3-4.5 3z" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="911" y="274" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">Emby 媒体库</text>
+<text x="881" y="298" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">头像导入与双向同步</text>
+<text x="881" y="319" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">Webhook 触发增量补齐</text>
+</g>
+<g id="metadata">
+<rect x="300.5" y="52.5" width="239" height="95" rx="12" fill="#211b14" stroke="#664620"/>
+<path transform="translate(321 67) scale(0.9167)" d="M12 2 1.8 7 12 12l10.2-5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="84" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">多源元数据聚合</text>
+<text x="321" y="108" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">20+ 刮削源 · 自定义优先级</text>
+<text x="321" y="129" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">多源交叉校验编号</text>
+</g>
+<g id="art">
+<rect x="580.5" y="52.5" width="239" height="95" rx="12" fill="#211b14" stroke="#664620"/>
+<path transform="translate(601 67) scale(0.9167)" d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M3 17l5-5 4 4 3-3 5 5M18 1l1.3 3.7L23 6l-3.7 1.3L18 11l-1.3-3.7L13 6l3.7-1.3Z M8 8h.1" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="632" y="84" fill="#fafafa" font-size="16.5" font-weight="600" text-anchor="start">翻译与图像处理</text>
+<text x="601" y="108" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">多引擎 AI 翻译 · 人脸裁剪</text>
+<text x="601" y="129" fill="#a1a1aa" font-size="14" font-weight="400" text-anchor="start">高清海报 · 水印</text>
+</g>
+<g id="quality">
+<rect x="300.5" y="180.5" width="165" height="157" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="365" y="195" width="36" height="36" rx="10" fill="#a78bfa" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(372 202) scale(0.9167)" d="M3 19h4v-6H3zM10 19h4V9h-4zM17 19h4V5h-4zM3 8l5-5M3 3h5v5" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="383" y="255" fill="#fafafa" font-size="16" font-weight="600" text-anchor="middle">智能洗版引擎</text>
+<text x="383" y="279" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">分档保留 · 模拟试算</text>
+<text x="383" y="299" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">4K 新版可继承</text>
+<text x="383" y="319" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">旧版外挂字幕</text>
+</g>
+<g id="captions">
+<rect x="474.5" y="180.5" width="171" height="157" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="542" y="195" width="36" height="36" rx="10" fill="#38bdf8" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(549 202) scale(0.9167)" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM6 12h2m4 0h6M6 16h6m4 0h2" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="255" fill="#fafafa" font-size="16" font-weight="600" text-anchor="middle">统一字幕源</text>
+<text x="560" y="279" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">本地多目录索引</text>
+<text x="560" y="299" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">自定义 GitHub 仓库</text>
+<text x="560" y="319" fill="#a1a1aa" font-size="13" font-weight="400" text-anchor="middle">可选云源 · 老库补字幕</text>
+</g>
+<g id="cast">
+<rect x="654.5" y="180.5" width="165" height="157" rx="12" fill="#18181b" stroke="#27272a"/>
+<rect x="719" y="195" width="36" height="36" rx="10" fill="#ffa31a" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(726 202) scale(0.9167)" d="M13.5 7.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2.5 20.5v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M17 4a3.8 3.8 0 0 1 0 7.3 M19 15a5 5 0 0 1 3 4.6v.9" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="737" y="255" fill="#fafafa" font-size="16" font-weight="600" text-anchor="middle">演员中心</text>
+<text x="737" y="279" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">TMDB / Wikidata</text>
+<text x="737" y="299" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">双层别名 · 重名合并</text>
+<text x="737" y="319" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="middle">与 Emby 双向同步</text>
+</g>
+<g id="pipeline">
+<path d="M260 100H294" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="260" cy="100" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<path d="M289 95L294 100 289 105" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540 100H574" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="540" cy="100" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<path d="M569 95L574 100 569 105" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M820 100H854" fill="none" stroke="#ffa31a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="820" cy="100" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<path d="M849 95L854 100 849 105" fill="none" stroke="#ffa31a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M260 194H267Q276 194 276 185V100" fill="none" stroke="#ffa31a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="260" cy="194" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<circle cx="276" cy="100" r="2.65" fill="#ffa31a" stroke="none" stroke-width="1"/>
+<path d="M560 100V180M383 180V172Q383 164 391 164H729Q737 164 737 172V180" fill="none" stroke="#90601f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="560" cy="100" r="3" fill="#ffa31a" stroke="none" stroke-width="1"/>
+<circle cx="560" cy="164" r="2.5" fill="#ffa31a" stroke="none" stroke-width="1"/>
+<circle cx="383" cy="180" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<circle cx="560" cy="180" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+<circle cx="737" cy="180" r="3" fill="#09090b" stroke="#ffa31a" stroke-width="1.6"/>
+</g>
+<g id="offline">
+<path d="M142 338v10q0 10 10 10h305M657 358H830q10 0 10-10V142q0-10 10-10h4" fill="none" stroke="#71717a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<circle cx="142" cy="338" r="3" fill="#09090b" stroke="#71717a" stroke-width="1.6"/>
+<path d="M850 128L854 132 850 136" fill="none" stroke="#71717a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(475 349) scale(0.7083)" d="M2 2l20 20M7 18H6a5 5 0 0 1-.5-10M9 5a6.7 6.7 0 0 1 10 5A4 4 0 0 1 21 17M6 18h11" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="501" y="363" fill="#a1a1aa" font-size="13" font-weight="500" text-anchor="start">沿用本地资料，无需联网</text>
+</g>
+<g id="protection">
+<rect x="24.5" y="378.5" width="1071" height="71" rx="12" fill="#0d1c19" stroke="#1b493d"/>
+<path d="M361.5 394v40" fill="none" stroke="#22463b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751.5 394v40" fill="none" stroke="#22463b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="395" width="38" height="38" rx="10" fill="#34d399" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(53 403) scale(0.9167)" d="M12 2C9 4 6 5 3.8 5.5V11c0 5.1 3.2 8.6 8.2 11 5-2.4 8.2-5.9 8.2-11V5.5C18 5 15 4 12 2ZM8 12l2.7 2.7 5.6-5.6" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97" y="408" fill="#fafafa" font-size="15.5" font-weight="600" text-anchor="start">删前实盘预检</text>
+<text x="97" y="431" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="start">默认只删记录，硬链接提示保种风险</text>
+<rect x="383" y="395" width="38" height="38" rx="10" fill="#34d399" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(391 403) scale(0.9167)" d="M3 10a9 9 0 1 1 .7 7M3 4v6h6M12 7.5V13l3.5 2" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="435" y="408" fill="#fafafa" font-size="15.5" font-weight="600" text-anchor="start">同盘回收站</text>
+<text x="435" y="431" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="start">旧版和已删文件可一键还原，重名可共存</text>
+<rect x="773" y="395" width="38" height="38" rx="10" fill="#34d399" stroke="none" fill-opacity="0.11"/>
+<path transform="translate(781 403) scale(0.9167)" d="M19.5 7c0 2.2-3.5 4-8 4s-8-1.8-8-4 3.5-4 8-4 8 1.8 8 4ZM3.5 7v10c0 2.2 3.5 4 8 4M3.5 12c0 2.2 3.5 4 8 4M19.5 7v4M14.5 17l3.5-3.5 3.5 3.5M18 14v8" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="825" y="408" fill="#fafafa" font-size="15.5" font-weight="600" text-anchor="start">升级前自动备份</text>
+<text x="825" y="431" fill="#a1a1aa" font-size="13.5" font-weight="400" text-anchor="start">结构迁移前压缩备份数据库与配置</text>
+</g>
+</svg>
