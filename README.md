@@ -111,3 +111,7 @@ services:
     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=mdc-ng/mdc-ng&type=date" />
   </picture>
 </a>
+
+## 官方渠道与声明
+
+MDC-NG 唯一官方仓库为 `mdc-ng/mdc-ng`，唯一官方镜像为 `mdcng/mdc`；关于第三方非官方派生项目「MDC-NGi」的事实说明，请参阅：[公开事实说明](https://mdc-ng-notice.pages.dev/)。
