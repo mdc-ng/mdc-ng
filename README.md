@@ -88,7 +88,7 @@ services:
 <a id="donate"></a>
 ## 支持项目
 
-如果 MDC-NG 帮你省了不少整理媒体库的时间，欢迎随缘支持。打赏将用于覆盖项目高频迭代的 AI 开发与答疑算力、测试服务器等开销，也是持续演进的动力。
+MDC-NG 软件本体及所有功能永久免费使用，不设付费墙、不做联网激活或授权校验，仅保留自愿打赏渠道。如果 MDC-NG 帮你省了不少整理媒体库的时间，欢迎随缘支持。打赏将用于覆盖项目高频迭代的 AI 开发与答疑算力、测试服务器等开销，也是持续演进的动力。
 
 - **EVM（USDT / USDC / ETH · 支持 Arbitrum / Base / Optimism / Polygon / BEP20）**
   ```text
@@ -114,4 +114,4 @@ services:
 
 ## 官方渠道与声明
 
-MDC-NG 唯一官方仓库为 `mdc-ng/mdc-ng`，唯一官方镜像为 `mdcng/mdc`；关于第三方非官方派生项目「MDC-NGi」的事实说明，请参阅：[公开事实说明](https://mdc-ng-notice.pages.dev/)。
+MDC-NG 唯一官方仓库为 `mdc-ng/mdc-ng`，唯一官方镜像为 `mdcng/mdc`；软件本体及所有功能永久免费使用，不设付费墙与联网授权。关于第三方非官方派生项目「MDC-NGi」的事实说明，请参阅：[公开事实说明](https://mdc-ng-notice.pages.dev/)。
